@@ -14,10 +14,9 @@ export function getCallExprId(called: TSESTree.CallExpression) {
       isPrivateIdentifier(called.callee.property)
     ) {
       return called.callee.property;
-    } else {
-      throw new Error(
-        `Cannot handle non-identifier member expression property ${called.callee.property}`
-      );
     }
+    // Computed properties that are not identifiers (e.g. `handlers[0]()`)
+    // have no name to look up, so the call is skipped.
+    return undefined;
   }
 }

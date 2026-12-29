@@ -164,3 +164,5 @@ await testFile(
     },
   ],
 );
+
+await testFile("src/rules/no-unhandled/tests/computed-member-ok.ts", [rule.name], []);
