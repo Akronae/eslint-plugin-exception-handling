@@ -77,3 +77,5 @@ await testFile(
     },
   ]
 );
+
+await testFile("src/rules/might-throw/tests/computed-member-ok.ts", [rule.name], []);
